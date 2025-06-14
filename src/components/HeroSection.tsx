@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Float, Text } from '@react-three/drei';
+import { OrbitControls } from '@react-three/drei';
 import { Suspense } from 'react';
 import TechOrbitals from './TechOrbitals';
+import Avatar3D from './Avatar3D';
 
 const Hero3DScene = () => {
   return (
@@ -10,20 +11,10 @@ const Hero3DScene = () => {
       <ambientLight intensity={0.5} />
       <pointLight position={[10, 10, 10]} intensity={1} color="#00ffff" />
       <pointLight position={[-10, -10, -10]} intensity={0.5} color="#ff00ff" />
+      <pointLight position={[0, 10, 5]} intensity={0.8} color="#ffffff" />
       
       <Suspense fallback={null}>
-        <Float speed={2} rotationIntensity={1} floatIntensity={2}>
-          <Text
-            fontSize={1}
-            color="#00ffff"
-            anchorX="center"
-            anchorY="middle"
-            position={[0, 0, 0]}
-          >
-            ANKIT
-          </Text>
-        </Float>
-        
+        <Avatar3D />
         <TechOrbitals />
       </Suspense>
       
