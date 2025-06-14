@@ -1,10 +1,12 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
 
 const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,6 +37,7 @@ const Navigation = () => {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
+    setMobileMenuOpen(false);
   };
 
   const navItems = [
@@ -55,16 +58,17 @@ const Navigation = () => {
           : 'bg-transparent'
       }`}
     >
-      <div className="container mx-auto px-6 py-4">
+      <div className="container mx-auto px-4 sm:px-6 py-3 sm:py-4">
         <div className="flex items-center justify-between">
           <motion.div
-            className="text-2xl font-bold cyber-text-glow"
+            className="text-xl sm:text-2xl font-bold cyber-text-glow"
             whileHover={{ scale: 1.05 }}
           >
             AC
           </motion.div>
           
-          <div className="hidden md:flex items-center space-x-8">
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
             {navItems.map((item) => (
               <button
                 key={item.id}
@@ -84,15 +88,58 @@ const Navigation = () => {
             ))}
           </div>
 
+          {/* Desktop CTA Button */}
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="px-6 py-2 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg hover:shadow-lg hover:shadow-primary/25 transition-all duration-300"
+            className="hidden md:block px-4 lg:px-6 py-2 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 text-sm"
             onClick={() => scrollToSection('contact')}
           >
             Hire Me
           </motion.button>
+
+          {/* Mobile Menu Button */}
+          <motion.button
+            whileTap={{ scale: 0.95 }}
+            className="md:hidden p-2 text-primary"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </motion.button>
         </div>
+
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden mt-4 pb-4"
+          >
+            <div className="flex flex-col space-y-4">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`text-left py-2 px-4 rounded-lg transition-colors duration-300 ${
+                    activeSection === item.id 
+                      ? 'text-primary bg-primary/10' 
+                      : 'text-muted-foreground hover:text-primary hover:bg-primary/5'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+              <motion.button
+                whileTap={{ scale: 0.95 }}
+                className="mt-4 px-6 py-3 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg text-center"
+                onClick={() => scrollToSection('contact')}
+              >
+                Hire Me
+              </motion.button>
+            </div>
+          </motion.div>
+        )}
       </div>
     </motion.nav>
   );
