@@ -58,22 +58,22 @@ const Navigation = () => {
           : 'bg-transparent'
       }`}
     >
-      <div className="container mx-auto px-3 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-3 sm:py-4">
         <div className="flex items-center justify-between">
           <motion.div
-            className="text-lg sm:text-xl md:text-2xl font-bold cyber-text-glow"
+            className="text-xl sm:text-2xl md:text-3xl font-bold cyber-text-glow min-w-[44px] min-h-[44px] flex items-center"
             whileHover={{ scale: 1.05 }}
           >
             AC
           </motion.div>
           
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
+          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`relative text-xs lg:text-sm font-medium transition-colors duration-300 hover:text-primary ${
+                className={`relative text-sm lg:text-base font-medium transition-colors duration-300 hover:text-primary min-h-[44px] px-2 flex items-center ${
                   activeSection === item.id ? 'text-primary' : 'text-muted-foreground'
                 }`}
               >
@@ -92,7 +92,7 @@ const Navigation = () => {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="hidden md:block px-3 lg:px-4 xl:px-6 py-1.5 lg:py-2 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 text-xs lg:text-sm"
+            className="hidden md:block px-4 lg:px-6 py-2 lg:py-3 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 text-sm lg:text-base min-h-[44px]"
             onClick={() => scrollToSection('contact')}
           >
             Hire Me
@@ -101,10 +101,10 @@ const Navigation = () => {
           {/* Mobile Menu Button */}
           <motion.button
             whileTap={{ scale: 0.95 }}
-            className="md:hidden p-1.5 text-primary"
+            className="md:hidden p-2 text-primary min-h-[44px] min-w-[44px] flex items-center justify-center"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </motion.button>
         </div>
 
@@ -114,14 +114,14 @@ const Navigation = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden mt-3 pb-3"
+            className="md:hidden mt-4 pb-4 bg-background/95 backdrop-blur-xl rounded-lg border border-border/30"
           >
-            <div className="flex flex-col space-y-2">
+            <div className="flex flex-col space-y-1 p-4">
               {navItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`text-left py-2 px-3 rounded-lg transition-colors duration-300 text-sm ${
+                  className={`text-left py-3 px-4 rounded-lg transition-colors duration-300 text-base min-h-[48px] flex items-center ${
                     activeSection === item.id 
                       ? 'text-primary bg-primary/10' 
                       : 'text-muted-foreground hover:text-primary hover:bg-primary/5'
@@ -132,7 +132,7 @@ const Navigation = () => {
               ))}
               <motion.button
                 whileTap={{ scale: 0.95 }}
-                className="mt-3 px-4 py-2.5 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg text-center text-sm"
+                className="mt-4 px-4 py-3 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg text-center text-base min-h-[48px] w-full"
                 onClick={() => scrollToSection('contact')}
               >
                 Hire Me
