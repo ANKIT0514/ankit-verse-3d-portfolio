@@ -1,7 +1,6 @@
-
 import { motion } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Float, Text3D, Center } from '@react-three/drei';
+import { OrbitControls, Float, Text } from '@react-three/drei';
 import { Suspense } from 'react';
 import TechOrbitals from './TechOrbitals';
 
@@ -14,22 +13,15 @@ const Hero3DScene = () => {
       
       <Suspense fallback={null}>
         <Float speed={2} rotationIntensity={1} floatIntensity={2}>
-          <Center>
-            <Text3D
-              font="/fonts/helvetiker_regular.typeface.json"
-              size={0.5}
-              height={0.1}
-              curveSegments={12}
-              bevelEnabled
-              bevelThickness={0.02}
-              bevelSize={0.02}
-              bevelOffset={0}
-              bevelSegments={5}
-            >
-              ANKIT
-              <meshNormalMaterial />
-            </Text3D>
-          </Center>
+          <Text
+            fontSize={1}
+            color="#00ffff"
+            anchorX="center"
+            anchorY="middle"
+            position={[0, 0, 0]}
+          >
+            ANKIT
+          </Text>
         </Float>
         
         <TechOrbitals />
