@@ -205,7 +205,7 @@ const Avatar3D = () => {
                   Math.pow(nextPos[2] - currentPos[2], 2)
                 )
               ]} />
-              <meshBasicMaterial
+              <meshStandardMaterial
                 color="#00ffff"
                 emissive="#00ffff"
                 emissiveIntensity={0.5}
@@ -251,7 +251,7 @@ const Avatar3D = () => {
               ]}
             >
               <sphereGeometry args={[0.03, 8, 8]} />
-              <meshBasicMaterial
+              <meshStandardMaterial
                 color="#ffffff"
                 emissive="#ffffff"
                 emissiveIntensity={0.8}
