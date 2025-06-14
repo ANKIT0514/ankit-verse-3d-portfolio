@@ -1,61 +1,41 @@
 
 import { motion } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Text, Html } from '@react-three/drei';
-import { useRef, useState } from 'react';
+import { OrbitControls, Text } from '@react-three/drei';
+import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Group } from 'three';
 
-const SkillLogo = ({ skill, position, color }: { 
-  skill: { name: string; level: number; logo: string }; 
+const SkillSphere = ({ skill, position, color }: { 
+  skill: { name: string; level: number }; 
   position: [number, number, number]; 
   color: string;
 }) => {
   const meshRef = useRef<Group>(null);
-  const [hovered, setHovered] = useState(false);
   
   useFrame((state) => {
     if (meshRef.current) {
       meshRef.current.rotation.y = Math.sin(state.clock.getElapsedTime() + position[0]) * 0.1;
       meshRef.current.position.y = position[1] + Math.sin(state.clock.getElapsedTime() * 2 + position[0]) * 0.2;
-      
-      // Scale on hover
-      const targetScale = hovered ? 1.2 : 1;
-      meshRef.current.scale.lerp({ x: targetScale, y: targetScale, z: targetScale } as any, 0.1);
     }
   });
 
+  const radius = 0.25 + (skill.level / 100) * 0.4;
+
   return (
-    <group 
-      ref={meshRef} 
-      position={position}
-      onPointerOver={() => setHovered(true)}
-      onPointerOut={() => setHovered(false)}
-    >
-      <Html
-        transform
-        occlude
-        position={[0, 0, 0]}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: '60px',
-          height: '60px',
-          background: `linear-gradient(135deg, ${color}20, ${color}40)`,
-          borderRadius: '50%',
-          border: `2px solid ${color}`,
-          boxShadow: `0 0 20px ${color}50`,
-          fontSize: '24px',
-          transition: 'all 0.3s ease',
-          cursor: 'pointer',
-          backdropFilter: 'blur(10px)',
-        }}
-      >
-        {skill.logo}
-      </Html>
+    <group ref={meshRef} position={position}>
+      <mesh>
+        <sphereGeometry args={[radius, 16, 16]} />
+        <meshStandardMaterial
+          color={color}
+          emissive={color}
+          emissiveIntensity={0.3}
+          transparent
+          opacity={0.8}
+        />
+      </mesh>
       <Text
-        position={[0, -0.8, 0]}
+        position={[0, -radius - 0.4, 0]}
         fontSize={0.15}
         color={color}
         anchorX="center"
@@ -64,7 +44,7 @@ const SkillLogo = ({ skill, position, color }: {
         {skill.name}
       </Text>
       <Text
-        position={[0, -1.0, 0]}
+        position={[0, -radius - 0.6, 0]}
         fontSize={0.12}
         color="#ffffff"
         anchorX="center"
@@ -78,14 +58,14 @@ const SkillLogo = ({ skill, position, color }: {
 
 const Skills3D = () => {
   const skills = [
-    { name: 'React', level: 95, position: [0, 0, 0] as [number, number, number], color: '#61DAFB', logo: '⚛️' },
-    { name: 'Node.js', level: 90, position: [2.5, 0.8, 0] as [number, number, number], color: '#339933', logo: '🟢' },
-    { name: 'Python', level: 88, position: [-2.5, 0.8, 0] as [number, number, number], color: '#3776AB', logo: '🐍' },
-    { name: 'TypeScript', level: 92, position: [1.2, -1.5, 0.8] as [number, number, number], color: '#3178C6', logo: '📘' },
-    { name: 'AWS', level: 85, position: [-1.2, -1.5, 0.8] as [number, number, number], color: '#FF9900', logo: '☁️' },
-    { name: 'Docker', level: 80, position: [0, 1.8, -1.5] as [number, number, number], color: '#2496ED', logo: '🐳' },
-    { name: 'AI/ML', level: 87, position: [1.8, 0, -1.2] as [number, number, number], color: '#FF6B6B', logo: '🤖' },
-    { name: 'GraphQL', level: 83, position: [-1.8, 0, -1.2] as [number, number, number], color: '#E10098', logo: '🔗' },
+    { name: 'React', level: 95, position: [0, 0, 0] as [number, number, number], color: '#61DAFB' },
+    { name: 'Node.js', level: 90, position: [2.5, 0.8, 0] as [number, number, number], color: '#339933' },
+    { name: 'Python', level: 88, position: [-2.5, 0.8, 0] as [number, number, number], color: '#3776AB' },
+    { name: 'TypeScript', level: 92, position: [1.2, -1.5, 0.8] as [number, number, number], color: '#3178C6' },
+    { name: 'AWS', level: 85, position: [-1.2, -1.5, 0.8] as [number, number, number], color: '#FF9900' },
+    { name: 'Docker', level: 80, position: [0, 1.8, -1.5] as [number, number, number], color: '#2496ED' },
+    { name: 'AI/ML', level: 87, position: [1.8, 0, -1.2] as [number, number, number], color: '#FF6B6B' },
+    { name: 'GraphQL', level: 83, position: [-1.8, 0, -1.2] as [number, number, number], color: '#E10098' },
   ];
 
   return (
@@ -95,7 +75,7 @@ const Skills3D = () => {
       <pointLight position={[-10, -10, -10]} intensity={0.5} color="#ff00ff" />
       
       {skills.map((skill, index) => (
-        <SkillLogo
+        <SkillSphere
           key={skill.name}
           skill={skill}
           position={skill.position}
@@ -207,7 +187,7 @@ const SkillsSection = () => {
               <Skills3D />
             </div>
             <div className="absolute bottom-4 left-4 right-4 text-center text-responsive-sm text-muted-foreground">
-              Interactive 3D Skills Visualization - Hover to interact
+              Interactive 3D Skills Visualization
             </div>
           </motion.div>
         </div>
