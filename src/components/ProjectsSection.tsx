@@ -16,47 +16,47 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="relative h-80 sm:h-96 rounded-xl lg:rounded-2xl overflow-hidden hologram-card hover:neon-glow transition-all duration-500">
+      <div className="relative h-96 sm:h-[420px] rounded-xl overflow-hidden hologram-card hover:neon-glow transition-all duration-500">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         
-        <div className="relative h-full p-4 sm:p-6 lg:p-8 flex flex-col justify-between">
+        <div className="relative h-full p-6 sm:p-8 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between mb-3 sm:mb-4">
-              <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-primary pr-2">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-responsive-xl font-bold text-primary pr-4 leading-tight">
                 {project.title}
               </h3>
-              <div className="flex space-x-2 sm:space-x-3 flex-shrink-0">
+              <div className="flex space-x-3 flex-shrink-0">
                 <motion.a
                   href={project.github}
                   whileHover={{ scale: 1.2, rotate: 360 }}
-                  className="p-1.5 sm:p-2 rounded-full bg-primary/20 text-primary hover:bg-primary hover:text-background transition-all duration-300"
+                  className="p-2 rounded-full bg-primary/20 text-primary hover:bg-primary hover:text-background transition-all duration-300 min-w-[44px] min-h-[44px] flex items-center justify-center"
                 >
-                  <Github size={16} className="sm:w-5 sm:h-5" />
+                  <Github size={20} />
                 </motion.a>
                 <motion.a
                   href={project.demo}
                   whileHover={{ scale: 1.2, rotate: 360 }}
-                  className="p-1.5 sm:p-2 rounded-full bg-secondary/20 text-secondary hover:bg-secondary hover:text-background transition-all duration-300"
+                  className="p-2 rounded-full bg-secondary/20 text-secondary hover:bg-secondary hover:text-background transition-all duration-300 min-w-[44px] min-h-[44px] flex items-center justify-center"
                 >
-                  <ExternalLink size={16} className="sm:w-5 sm:h-5" />
+                  <ExternalLink size={20} />
                 </motion.a>
               </div>
             </div>
             
-            <p className="text-sm sm:text-base text-muted-foreground mb-4 sm:mb-6 leading-relaxed">
+            <p className="text-responsive-base text-muted-foreground mb-6 leading-relaxed">
               {project.description}
             </p>
           </div>
 
           <div>
-            <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4 sm:mb-6">
+            <div className="flex flex-wrap gap-2 mb-6">
               {project.technologies.map((tech: string, techIndex: number) => (
                 <motion.span
                   key={tech}
                   initial={{ opacity: 0, scale: 0 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: techIndex * 0.1 }}
-                  className="px-2 sm:px-3 py-1 bg-gradient-to-r from-primary/20 to-secondary/20 border border-primary/30 rounded-full text-xs sm:text-sm font-medium"
+                  className="px-3 py-1 bg-gradient-to-r from-primary/20 to-secondary/20 border border-primary/30 rounded-full text-responsive-sm font-medium"
                 >
                   {tech}
                 </motion.span>
@@ -73,7 +73,7 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
           </div>
         </div>
 
-        <div className="absolute inset-0 border border-primary/30 rounded-xl lg:rounded-2xl pointer-events-none" />
+        <div className="absolute inset-0 border border-primary/30 rounded-xl pointer-events-none" />
       </div>
     </motion.div>
   );
@@ -126,8 +126,8 @@ const ProjectsSection = () => {
   ];
 
   return (
-    <section id="projects" className="py-16 sm:py-20 relative">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-16 sm:py-20 lg:py-24 xl:py-32 relative">
+      <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -135,10 +135,10 @@ const ProjectsSection = () => {
           viewport={{ once: true }}
           className="text-center mb-12 lg:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 lg:mb-6 cyber-text-glow">
+          <h2 className="text-responsive-4xl sm:text-responsive-5xl lg:text-responsive-6xl font-bold mb-6 cyber-text-glow">
             Featured <span className="text-primary">Projects</span>
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto px-4">
+          <p className="text-responsive-lg text-muted-foreground max-w-3xl mx-auto">
             Showcasing innovative solutions that push the boundaries of technology 
             and create meaningful impact in the digital world.
           </p>
@@ -155,12 +155,12 @@ const ProjectsSection = () => {
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mt-8 sm:mt-12"
+          className="text-center mt-12"
         >
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(0, 255, 255, 0.5)" }}
             whileTap={{ scale: 0.95 }}
-            className="px-6 sm:px-8 py-3 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg hover:shadow-lg transition-all duration-300 text-sm sm:text-base"
+            className="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg hover:shadow-lg transition-all duration-300 text-responsive-base min-h-[52px]"
           >
             View All Projects
           </motion.button>

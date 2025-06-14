@@ -118,31 +118,31 @@ const SkillsSection = () => {
   ];
 
   return (
-    <section id="skills" className="py-12 sm:py-16 md:py-20 relative">
-      <div className="container mx-auto px-3 sm:px-4 md:px-6">
+    <section id="skills" className="py-16 sm:py-20 lg:py-24 xl:py-32 relative">
+      <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-8 sm:mb-12 md:mb-16"
+          className="text-center mb-12 lg:mb-16"
         >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 sm:mb-6 cyber-text-glow">
+          <h2 className="text-responsive-4xl sm:text-responsive-5xl lg:text-responsive-6xl font-bold mb-6 cyber-text-glow">
             Technical <span className="text-primary">Skills</span>
           </h2>
-          <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto px-4 sm:px-6 md:px-0">
+          <p className="text-responsive-lg text-muted-foreground max-w-3xl mx-auto">
             Mastering cutting-edge technologies to build scalable, intelligent, 
             and user-centric solutions for tomorrow's challenges.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 items-center">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="space-y-4 sm:space-y-6 md:space-y-8"
+            className="space-y-6 lg:space-y-8"
           >
             {skillCategories.map((category, index) => (
               <motion.div
@@ -151,11 +151,11 @@ const SkillsSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="hologram-card p-4 sm:p-5 md:p-6 rounded-lg sm:rounded-xl hover:neon-glow transition-all duration-300"
+                className="hologram-card p-6 sm:p-8 rounded-xl hover:neon-glow transition-all duration-300"
               >
-                <div className="flex items-center space-x-3 sm:space-x-4 mb-3 sm:mb-4">
-                  <div className="text-2xl sm:text-3xl">{category.icon}</div>
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-primary">{category.title}</h3>
+                <div className="flex items-center space-x-4 mb-4">
+                  <div className="text-responsive-3xl">{category.icon}</div>
+                  <h3 className="text-responsive-xl font-bold text-primary">{category.title}</h3>
                 </div>
                 <div className="flex flex-wrap gap-2 sm:gap-3">
                   {category.skills.map((skill, skillIndex) => (
@@ -165,7 +165,7 @@ const SkillsSection = () => {
                       whileInView={{ opacity: 1, scale: 1 }}
                       transition={{ delay: skillIndex * 0.05 }}
                       viewport={{ once: true }}
-                      className="px-2 sm:px-3 py-1 bg-gradient-to-r from-primary/20 to-secondary/20 border border-primary/30 rounded-full text-xs sm:text-sm font-medium hover:bg-primary/30 transition-all duration-300 cursor-pointer"
+                      className="px-3 py-1 bg-gradient-to-r from-primary/20 to-secondary/20 border border-primary/30 rounded-full text-responsive-sm font-medium hover:bg-primary/30 transition-all duration-300 cursor-pointer"
                     >
                       {skill}
                     </motion.span>
@@ -180,13 +180,13 @@ const SkillsSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="h-[350px] sm:h-[450px] md:h-[550px] lg:h-[600px] relative"
+            className="h-[400px] sm:h-[500px] lg:h-[600px] relative"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 rounded-lg sm:rounded-xl lg:rounded-2xl blur-xl animate-pulse" />
-            <div className="relative h-full rounded-lg sm:rounded-xl lg:rounded-2xl overflow-hidden border border-primary/20">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 rounded-xl lg:rounded-2xl blur-xl animate-pulse" />
+            <div className="relative h-full rounded-xl lg:rounded-2xl overflow-hidden border border-primary/20">
               <Skills3D />
             </div>
-            <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 right-2 sm:right-4 text-center text-xs sm:text-sm text-muted-foreground">
+            <div className="absolute bottom-4 left-4 right-4 text-center text-responsive-sm text-muted-foreground">
               Interactive 3D Skills Visualization
             </div>
           </motion.div>

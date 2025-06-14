@@ -26,23 +26,23 @@ const Hero3DScene = () => {
 
 const HeroSection = () => {
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden px-2 sm:px-4 md:px-6">
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 cyber-grid opacity-10 sm:opacity-20" />
       
-      <div className="container mx-auto pt-16 sm:pt-20 md:pt-24 pb-8 sm:pb-12 md:pb-16">
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center min-h-[calc(100vh-8rem)]">
+      <div className="container mx-auto pt-20 sm:pt-24 md:pt-28 pb-12 sm:pb-16 md:pb-20">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 items-center min-h-[calc(100vh-10rem)] sm:min-h-[calc(100vh-8rem)]">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="space-y-6 sm:space-y-8 md:space-y-10 text-center lg:text-left order-2 lg:order-1 px-2 sm:px-0"
+            className="space-y-6 sm:space-y-8 lg:space-y-10 text-center lg:text-left order-2 lg:order-1"
           >
-            <div className="space-y-3 sm:space-y-4 md:space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <motion.h2
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="text-sm sm:text-base md:text-lg lg:text-xl text-primary font-mono tracking-wider"
+                className="text-responsive-base text-primary font-mono tracking-wider"
               >
                 Hello, I'm
               </motion.h2>
@@ -51,11 +51,11 @@ const HeroSection = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-bold cyber-text-glow leading-[1.1] sm:leading-tight break-words"
+                className="text-responsive-4xl sm:text-responsive-5xl lg:text-responsive-6xl font-bold cyber-text-glow leading-tight"
               >
                 Ankit
-                <br className="hidden sm:block" />
-                <span className="sm:ml-2 lg:ml-0 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                <br className="sm:hidden" />
+                <span className="sm:ml-2 lg:ml-0 block sm:inline bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                   Chaudhary
                 </span>
               </motion.h1>
@@ -64,7 +64,7 @@ const HeroSection = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
-                className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed px-2 sm:px-0"
+                className="text-responsive-lg text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed"
               >
                 Full-Stack Developer & AI/ML Engineer crafting the future of web experiences
               </motion.p>
@@ -74,12 +74,12 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8 }}
-              className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center lg:justify-start px-2 sm:px-0"
+              className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center lg:justify-start"
             >
               <motion.button
                 whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(0, 255, 255, 0.5)" }}
                 whileTap={{ scale: 0.95 }}
-                className="px-6 sm:px-8 md:px-10 py-3 sm:py-4 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg hover:shadow-lg transition-all duration-300 text-base sm:text-lg min-h-[48px] w-full sm:w-auto"
+                className="px-6 sm:px-8 py-4 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg hover:shadow-lg transition-all duration-300 text-responsive-base min-h-[52px] w-full sm:w-auto"
               >
                 View Projects
               </motion.button>
@@ -87,7 +87,7 @@ const HeroSection = () => {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-6 sm:px-8 md:px-10 py-3 sm:py-4 border border-primary text-primary font-medium rounded-lg hover:bg-primary hover:text-background transition-all duration-300 text-base sm:text-lg min-h-[48px] w-full sm:w-auto"
+                className="px-6 sm:px-8 py-4 border border-primary text-primary font-medium rounded-lg hover:bg-primary hover:text-background transition-all duration-300 text-responsive-base min-h-[52px] w-full sm:w-auto"
               >
                 Download CV
               </motion.button>
@@ -104,7 +104,7 @@ const HeroSection = () => {
                   key={social}
                   href="#"
                   whileHover={{ scale: 1.2, color: "#00ffff" }}
-                  className="text-muted-foreground hover:text-primary transition-colors duration-300 text-base sm:text-lg font-medium min-h-[44px] min-w-[44px] flex items-center justify-center"
+                  className="text-muted-foreground hover:text-primary transition-colors duration-300 text-responsive-base font-medium min-h-[48px] min-w-[48px] flex items-center justify-center"
                 >
                   {social}
                 </motion.a>
@@ -116,7 +116,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] xl:h-[700px] relative order-1 lg:order-2 mx-2 sm:mx-0"
+            className="h-[280px] sm:h-[400px] md:h-[500px] lg:h-[600px] relative order-1 lg:order-2"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-2xl blur-3xl animate-pulse" />
             <div className="relative h-full rounded-2xl overflow-hidden border border-primary/30 bg-background/10 backdrop-blur-sm">

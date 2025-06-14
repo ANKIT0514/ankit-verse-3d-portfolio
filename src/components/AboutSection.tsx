@@ -82,25 +82,25 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="py-16 sm:py-20 md:py-24 relative px-4 sm:px-6 md:px-8">
+    <section id="about" className="py-16 sm:py-20 md:py-24 lg:py-32 relative">
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-12 sm:mb-16 md:mb-20"
+          className="text-center mb-12 sm:mb-16 lg:mb-20"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-6 md:mb-8 cyber-text-glow leading-tight px-2">
+          <h2 className="text-responsive-4xl sm:text-responsive-5xl lg:text-responsive-6xl font-bold mb-6 sm:mb-8 cyber-text-glow leading-tight">
             About <span className="text-primary">Me</span>
           </h2>
-          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-4xl mx-auto px-4 sm:px-6 md:px-8 leading-relaxed">
+          <p className="text-responsive-lg text-muted-foreground max-w-4xl mx-auto leading-relaxed">
             Passionate developer crafting innovative solutions at the intersection of 
             cutting-edge technology and human-centered design.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 items-center">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -111,7 +111,7 @@ const AboutSection = () => {
             {cards.map((card, index) => (
               <motion.div
                 key={index}
-                className={`p-4 sm:p-6 md:p-8 rounded-xl cursor-pointer transition-all duration-300 min-h-[120px] sm:min-h-[140px] flex items-center ${
+                className={`p-4 sm:p-6 lg:p-8 rounded-xl cursor-pointer transition-all duration-300 min-h-[140px] sm:min-h-[160px] flex items-center ${
                   activeCard === index 
                     ? 'hologram-card neon-glow' 
                     : 'bg-card/50 border border-border/50'
@@ -121,14 +121,14 @@ const AboutSection = () => {
                 whileTap={{ scale: 0.98 }}
               >
                 <div className="flex items-start space-x-4 sm:space-x-6 w-full">
-                  <div className="text-2xl sm:text-3xl md:text-4xl flex-shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center">
+                  <div className="text-responsive-3xl flex-shrink-0 min-w-[52px] min-h-[52px] flex items-center justify-center">
                     {card.icon}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-lg sm:text-xl md:text-2xl font-semibold mb-2 sm:mb-3 text-primary break-words">
+                    <h3 className="text-responsive-xl font-semibold mb-3 text-primary">
                       {card.title}
                     </h3>
-                    <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed break-words">
+                    <p className="text-responsive-base text-muted-foreground leading-relaxed">
                       {card.content}
                     </p>
                   </div>
@@ -142,7 +142,7 @@ const AboutSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] relative order-1 lg:order-2"
+            className="h-[320px] sm:h-[450px] lg:h-[600px] relative order-1 lg:order-2"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 rounded-xl lg:rounded-2xl blur-xl" />
             <div className="relative h-full rounded-xl lg:rounded-2xl overflow-hidden border border-primary/20 bg-background/10 backdrop-blur-sm">
