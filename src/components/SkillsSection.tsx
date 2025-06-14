@@ -1,97 +1,5 @@
 
 import { motion } from 'framer-motion';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
-import { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { Group } from 'three';
-
-const SkillSphere = ({ skill, position, color }: { 
-  skill: { name: string; level: number }; 
-  position: [number, number, number]; 
-  color: string;
-}) => {
-  const meshRef = useRef<Group>(null);
-  
-  useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.y = Math.sin(state.clock.getElapsedTime() + position[0]) * 0.1;
-      meshRef.current.position.y = position[1] + Math.sin(state.clock.getElapsedTime() * 2 + position[0]) * 0.2;
-    }
-  });
-
-  const radius = 0.25 + (skill.level / 100) * 0.4;
-
-  return (
-    <group ref={meshRef} position={position}>
-      <mesh>
-        <sphereGeometry args={[radius, 16, 16]} />
-        <meshStandardMaterial
-          color={color}
-          emissive={color}
-          emissiveIntensity={0.3}
-          transparent
-          opacity={0.8}
-        />
-      </mesh>
-      <Text
-        position={[0, -radius - 0.4, 0]}
-        fontSize={0.15}
-        color={color}
-        anchorX="center"
-        anchorY="middle"
-      >
-        {skill.name}
-      </Text>
-      <Text
-        position={[0, -radius - 0.6, 0]}
-        fontSize={0.12}
-        color="#ffffff"
-        anchorX="center"
-        anchorY="middle"
-      >
-        {skill.level}%
-      </Text>
-    </group>
-  );
-};
-
-const Skills3D = () => {
-  const skills = [
-    { name: 'React', level: 95, position: [0, 0, 0] as [number, number, number], color: '#61DAFB' },
-    { name: 'Node.js', level: 90, position: [2.5, 0.8, 0] as [number, number, number], color: '#339933' },
-    { name: 'Python', level: 88, position: [-2.5, 0.8, 0] as [number, number, number], color: '#3776AB' },
-    { name: 'TypeScript', level: 92, position: [1.2, -1.5, 0.8] as [number, number, number], color: '#3178C6' },
-    { name: 'AWS', level: 85, position: [-1.2, -1.5, 0.8] as [number, number, number], color: '#FF9900' },
-    { name: 'Docker', level: 80, position: [0, 1.8, -1.5] as [number, number, number], color: '#2496ED' },
-    { name: 'AI/ML', level: 87, position: [1.8, 0, -1.2] as [number, number, number], color: '#FF6B6B' },
-    { name: 'GraphQL', level: 83, position: [-1.8, 0, -1.2] as [number, number, number], color: '#E10098' },
-  ];
-
-  return (
-    <Canvas camera={{ position: [0, 0, 6], fov: 60 }}>
-      <ambientLight intensity={0.4} />
-      <pointLight position={[10, 10, 10]} intensity={1} color="#00ffff" />
-      <pointLight position={[-10, -10, -10]} intensity={0.5} color="#ff00ff" />
-      
-      {skills.map((skill, index) => (
-        <SkillSphere
-          key={skill.name}
-          skill={skill}
-          position={skill.position}
-          color={skill.color}
-        />
-      ))}
-      
-      <OrbitControls 
-        enableZoom={false} 
-        enablePan={false} 
-        autoRotate 
-        autoRotateSpeed={1} 
-      />
-    </Canvas>
-  );
-};
 
 const SkillsSection = () => {
   const skillCategories = [
@@ -136,14 +44,8 @@ const SkillsSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="space-y-6 lg:space-y-8"
-          >
+        <div className="max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
             {skillCategories.map((category, index) => (
               <motion.div
                 key={category.title}
@@ -173,23 +75,7 @@ const SkillsSection = () => {
                 </div>
               </motion.div>
             ))}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="h-[400px] sm:h-[500px] lg:h-[600px] relative"
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 rounded-xl lg:rounded-2xl blur-xl animate-pulse" />
-            <div className="relative h-full rounded-xl lg:rounded-2xl overflow-hidden border border-primary/20">
-              <Skills3D />
-            </div>
-            <div className="absolute bottom-4 left-4 right-4 text-center text-responsive-sm text-muted-foreground">
-              Interactive 3D Skills Visualization
-            </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
