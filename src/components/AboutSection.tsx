@@ -40,7 +40,7 @@ const Cube3D = ({ activeIndex }: { activeIndex: number }) => {
               index === 0 ? Math.PI / 2 : index === 2 ? -Math.PI / 2 : 0,
               0
             ]}
-            fontSize={0.3}
+            fontSize={0.25}
             color={face.color}
             anchorX="center"
             anchorY="middle"
@@ -82,36 +82,36 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="py-16 sm:py-20 relative">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-12 sm:py-16 md:py-20 relative">
+      <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-12 lg:mb-16"
+          className="text-center mb-8 sm:mb-12 lg:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 lg:mb-6 cyber-text-glow">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-3 sm:mb-4 lg:mb-6 cyber-text-glow">
             About <span className="text-primary">Me</span>
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto px-4">
+          <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto px-4 sm:px-6 md:px-0">
             Passionate developer crafting innovative solutions at the intersection of 
             cutting-edge technology and human-centered design.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="space-y-4 lg:space-y-6 order-2 lg:order-1"
+            className="space-y-3 sm:space-y-4 lg:space-y-6 order-2 lg:order-1"
           >
             {cards.map((card, index) => (
               <motion.div
                 key={index}
-                className={`p-4 sm:p-6 rounded-xl cursor-pointer transition-all duration-300 ${
+                className={`p-3 sm:p-4 md:p-6 rounded-lg sm:rounded-xl cursor-pointer transition-all duration-300 ${
                   activeCard === index 
                     ? 'hologram-card neon-glow' 
                     : 'bg-card/50 border border-border/50'
@@ -120,13 +120,13 @@ const AboutSection = () => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <div className="flex items-start space-x-3 sm:space-x-4">
-                  <div className="text-2xl sm:text-3xl flex-shrink-0">{card.icon}</div>
+                <div className="flex items-start space-x-2 sm:space-x-3 md:space-x-4">
+                  <div className="text-xl sm:text-2xl md:text-3xl flex-shrink-0">{card.icon}</div>
                   <div className="min-w-0">
-                    <h3 className="text-lg sm:text-xl font-semibold mb-2 text-primary">
+                    <h3 className="text-base sm:text-lg md:text-xl font-semibold mb-1 sm:mb-2 text-primary">
                       {card.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed">
                       {card.content}
                     </p>
                   </div>
@@ -140,10 +140,10 @@ const AboutSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="h-[300px] sm:h-[400px] lg:h-[500px] relative order-1 lg:order-2"
+            className="h-[250px] sm:h-[300px] md:h-[400px] lg:h-[500px] relative order-1 lg:order-2"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 rounded-xl lg:rounded-2xl blur-xl" />
-            <div className="relative h-full rounded-xl lg:rounded-2xl overflow-hidden border border-primary/20">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 rounded-lg sm:rounded-xl lg:rounded-2xl blur-xl" />
+            <div className="relative h-full rounded-lg sm:rounded-xl lg:rounded-2xl overflow-hidden border border-primary/20">
               <Cube3D activeIndex={activeCard} />
             </div>
           </motion.div>

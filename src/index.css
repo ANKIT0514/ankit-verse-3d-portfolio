@@ -52,48 +52,125 @@
   body {
     @apply bg-background text-foreground;
     font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
   }
 
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Mobile-specific optimizations */
+  @media (max-width: 640px) {
+    body {
+      font-size: 14px;
+    }
+  }
+
+  /* Prevent horizontal scroll on mobile */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
   }
 }
 
 @layer components {
   .cyber-grid {
     background-image: 
-      linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
-    background-size: 50px 50px;
+      linear-gradient(rgba(0, 255, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  @media (min-width: 640px) {
+    .cyber-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cyber-grid {
+      background-size: 50px 50px;
+    }
   }
 
   .neon-glow {
     box-shadow: 
-      0 0 20px hsl(var(--neon-cyan)),
-      0 0 40px hsl(var(--neon-cyan)),
-      0 0 80px hsl(var(--neon-cyan));
+      0 0 15px hsl(var(--neon-cyan)),
+      0 0 30px hsl(var(--neon-cyan)),
+      0 0 60px hsl(var(--neon-cyan));
+  }
+
+  @media (min-width: 640px) {
+    .neon-glow {
+      box-shadow: 
+        0 0 20px hsl(var(--neon-cyan)),
+        0 0 40px hsl(var(--neon-cyan)),
+        0 0 80px hsl(var(--neon-cyan));
+    }
   }
 
   .hologram-card {
     background: linear-gradient(135deg, 
-      rgba(0, 255, 255, 0.1) 0%, 
-      rgba(255, 0, 255, 0.1) 50%, 
-      rgba(0, 255, 255, 0.1) 100%);
-    border: 1px solid rgba(0, 255, 255, 0.3);
-    backdrop-filter: blur(10px);
+      rgba(0, 255, 255, 0.08) 0%, 
+      rgba(255, 0, 255, 0.08) 50%, 
+      rgba(0, 255, 255, 0.08) 100%);
+    border: 1px solid rgba(0, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+  }
+
+  @media (min-width: 640px) {
+    .hologram-card {
+      background: linear-gradient(135deg, 
+        rgba(0, 255, 255, 0.1) 0%, 
+        rgba(255, 0, 255, 0.1) 50%, 
+        rgba(0, 255, 255, 0.1) 100%);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+    }
   }
 
   .cyber-text-glow {
     text-shadow: 
-      0 0 10px hsl(var(--neon-cyan)),
-      0 0 20px hsl(var(--neon-cyan)),
-      0 0 40px hsl(var(--neon-cyan));
+      0 0 8px hsl(var(--neon-cyan)),
+      0 0 16px hsl(var(--neon-cyan)),
+      0 0 32px hsl(var(--neon-cyan));
+  }
+
+  @media (min-width: 640px) {
+    .cyber-text-glow {
+      text-shadow: 
+        0 0 10px hsl(var(--neon-cyan)),
+        0 0 20px hsl(var(--neon-cyan)),
+        0 0 40px hsl(var(--neon-cyan));
+    }
+  }
+
+  /* Improved touch targets for mobile */
+  button, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  @media (max-width: 640px) {
+    button, a {
+      touch-action: manipulation;
+    }
   }
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
+  50% { transform: translateY(-15px); }
+}
+
+@media (min-width: 640px) {
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
 }
 
 @keyframes rotate-orbit {
@@ -103,23 +180,63 @@
 
 @keyframes pulse-neon {
   0%, 100% { 
-    box-shadow: 0 0 20px hsl(var(--neon-cyan));
+    box-shadow: 0 0 15px hsl(var(--neon-cyan));
   }
   50% { 
-    box-shadow: 0 0 40px hsl(var(--neon-cyan)), 0 0 80px hsl(var(--neon-cyan));
+    box-shadow: 0 0 30px hsl(var(--neon-cyan)), 0 0 60px hsl(var(--neon-cyan));
+  }
+}
+
+@media (min-width: 640px) {
+  @keyframes pulse-neon {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(var(--neon-cyan));
+    }
+    50% { 
+      box-shadow: 0 0 40px hsl(var(--neon-cyan)), 0 0 80px hsl(var(--neon-cyan));
+    }
   }
 }
 
 @keyframes glitch {
   0% { transform: translate(0); }
-  20% { transform: translate(-2px, 2px); }
-  40% { transform: translate(-2px, -2px); }
-  60% { transform: translate(2px, 2px); }
-  80% { transform: translate(2px, -2px); }
+  20% { transform: translate(-1px, 1px); }
+  40% { transform: translate(-1px, -1px); }
+  60% { transform: translate(1px, 1px); }
+  80% { transform: translate(1px, -1px); }
   100% { transform: translate(0); }
+}
+
+@media (min-width: 640px) {
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+  }
 }
 
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-orbit { animation: rotate-orbit 20s linear infinite; }
 .animate-pulse-neon { animation: pulse-neon 2s ease-in-out infinite; }
 .animate-glitch { animation: glitch 0.3s ease-in-out; }
+
+/* Performance optimization for mobile */
+@media (max-width: 640px) {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Reduce motion for better performance */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float,
+    .animate-orbit,
+    .animate-pulse-neon,
+    .animate-glitch {
+      animation: none;
+    }
+  }
+}
