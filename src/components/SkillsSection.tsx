@@ -1,7 +1,6 @@
-
 import { motion } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Text, Sphere } from '@react-three/drei';
+import { OrbitControls, Text } from '@react-three/drei';
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Group } from 'three';
@@ -24,7 +23,8 @@ const SkillSphere = ({ skill, position, color }: {
 
   return (
     <group ref={meshRef} position={position}>
-      <Sphere args={[radius, 32, 32]}>
+      <mesh>
+        <sphereGeometry args={[radius, 32, 32]} />
         <meshStandardMaterial
           color={color}
           emissive={color}
@@ -32,7 +32,7 @@ const SkillSphere = ({ skill, position, color }: {
           transparent
           opacity={0.8}
         />
-      </Sphere>
+      </mesh>
       <Text
         position={[0, -radius - 0.5, 0]}
         fontSize={0.2}
