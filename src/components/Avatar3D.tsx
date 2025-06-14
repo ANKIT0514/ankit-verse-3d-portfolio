@@ -49,27 +49,53 @@ const Avatar3D = () => {
         onPointerEnter={() => setHovered(true)}
         onPointerLeave={() => setHovered(false)}
       >
-        {/* Head */}
+        {/* Head - skin tone */}
         <mesh position={[0, 0.5, 0]}>
           <sphereGeometry args={[0.6, 32, 32]} />
           <meshStandardMaterial
-            color="#00ffff"
-            emissive="#004444"
-            emissiveIntensity={0.3}
-            metalness={0.8}
-            roughness={0.2}
+            color="#d4a574"
+            metalness={0.1}
+            roughness={0.8}
           />
         </mesh>
 
-        {/* Body */}
+        {/* Hair - dark black */}
+        <mesh position={[0, 0.9, -0.1]}>
+          <sphereGeometry args={[0.65, 32, 32]} />
+          <meshStandardMaterial
+            color="#1a1a1a"
+            metalness={0.3}
+            roughness={0.7}
+          />
+        </mesh>
+
+        {/* Hair front part */}
+        <mesh position={[0, 0.8, 0.3]}>
+          <boxGeometry args={[1, 0.3, 0.4]} />
+          <meshStandardMaterial
+            color="#1a1a1a"
+            metalness={0.3}
+            roughness={0.7}
+          />
+        </mesh>
+
+        {/* Body - shirt (light colored) */}
         <mesh position={[0, -0.8, 0]}>
           <cylinderGeometry args={[0.4, 0.5, 1.2, 8]} />
           <meshStandardMaterial
-            color="#0088aa"
-            emissive="#002244"
-            emissiveIntensity={0.2}
-            metalness={0.7}
-            roughness={0.3}
+            color="#e8e8e8"
+            metalness={0.1}
+            roughness={0.8}
+          />
+        </mesh>
+
+        {/* Tie */}
+        <mesh position={[0, -0.3, 0.45]}>
+          <boxGeometry args={[0.15, 0.8, 0.05]} />
+          <meshStandardMaterial
+            color="#2c3e50"
+            metalness={0.2}
+            roughness={0.6}
           />
         </mesh>
 
@@ -77,22 +103,18 @@ const Avatar3D = () => {
         <mesh position={[-0.7, -0.3, 0]} rotation={[0, 0, 0.3]}>
           <cylinderGeometry args={[0.15, 0.15, 0.8, 8]} />
           <meshStandardMaterial
-            color="#00ccdd"
-            emissive="#003344"
-            emissiveIntensity={0.2}
-            metalness={0.6}
-            roughness={0.4}
+            color="#e8e8e8"
+            metalness={0.1}
+            roughness={0.8}
           />
         </mesh>
         
         <mesh position={[0.7, -0.3, 0]} rotation={[0, 0, -0.3]}>
           <cylinderGeometry args={[0.15, 0.15, 0.8, 8]} />
           <meshStandardMaterial
-            color="#00ccdd"
-            emissive="#003344"
-            emissiveIntensity={0.2}
-            metalness={0.6}
-            roughness={0.4}
+            color="#e8e8e8"
+            metalness={0.1}
+            roughness={0.8}
           />
         </mesh>
 
@@ -101,8 +123,6 @@ const Avatar3D = () => {
           <sphereGeometry args={[0.08, 16, 16]} />
           <meshStandardMaterial
             color="#ffffff"
-            emissive="#00ffff"
-            emissiveIntensity={0.5}
           />
         </mesh>
         
@@ -110,27 +130,61 @@ const Avatar3D = () => {
           <sphereGeometry args={[0.08, 16, 16]} />
           <meshStandardMaterial
             color="#ffffff"
-            emissive="#00ffff"
-            emissiveIntensity={0.5}
           />
         </mesh>
 
-        {/* Halo/Ring around head */}
-        <mesh position={[0, 0.5, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.9, 0.05, 8, 32]} />
+        {/* Eye pupils */}
+        <mesh position={[-0.2, 0.6, 0.57]}>
+          <sphereGeometry args={[0.04, 16, 16]} />
           <meshStandardMaterial
-            color="#ff00ff"
-            emissive="#ff00ff"
-            emissiveIntensity={0.8}
-            transparent
-            opacity={0.6}
+            color="#2c3e50"
+          />
+        </mesh>
+        
+        <mesh position={[0.2, 0.6, 0.57]}>
+          <sphereGeometry args={[0.04, 16, 16]} />
+          <meshStandardMaterial
+            color="#2c3e50"
           />
         </mesh>
 
-        {/* Floating particles around avatar */}
-        {Array.from({ length: 8 }, (_, i) => {
-          const angle = (i / 8) * Math.PI * 2;
-          const radius = 1.5;
+        {/* Eyebrows */}
+        <mesh position={[-0.2, 0.7, 0.5]} rotation={[0, 0, 0.1]}>
+          <boxGeometry args={[0.15, 0.05, 0.05]} />
+          <meshStandardMaterial
+            color="#1a1a1a"
+          />
+        </mesh>
+        
+        <mesh position={[0.2, 0.7, 0.5]} rotation={[0, 0, -0.1]}>
+          <boxGeometry args={[0.15, 0.05, 0.05]} />
+          <meshStandardMaterial
+            color="#1a1a1a"
+          />
+        </mesh>
+
+        {/* Nose */}
+        <mesh position={[0, 0.4, 0.55]}>
+          <coneGeometry args={[0.08, 0.15, 8]} />
+          <meshStandardMaterial
+            color="#d4a574"
+            metalness={0.1}
+            roughness={0.8}
+          />
+        </mesh>
+
+        {/* Mouth */}
+        <mesh position={[0, 0.2, 0.52]}>
+          <boxGeometry args={[0.2, 0.05, 0.05]} />
+          <meshStandardMaterial
+            color="#8b4513"
+          />
+        </mesh>
+
+        {/* Professional aura particles */}
+        {Array.from({ length: 6 }, (_, i) => {
+          const angle = (i / 6) * Math.PI * 2;
+          const radius = 1.8;
           return (
             <mesh
               key={i}
@@ -140,17 +194,29 @@ const Avatar3D = () => {
                 Math.sin(angle * 2) * 0.3
               ]}
             >
-              <sphereGeometry args={[0.05, 8, 8]} />
+              <sphereGeometry args={[0.04, 8, 8]} />
               <meshStandardMaterial
-                color="#00ffff"
-                emissive="#00ffff"
-                emissiveIntensity={1}
+                color="#3498db"
+                emissive="#3498db"
+                emissiveIntensity={0.5}
                 transparent
-                opacity={0.8}
+                opacity={0.7}
               />
             </mesh>
           );
         })}
+
+        {/* Professional ring around avatar */}
+        <mesh position={[0, 0.5, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[1.2, 0.03, 8, 32]} />
+          <meshStandardMaterial
+            color="#3498db"
+            emissive="#3498db"
+            emissiveIntensity={0.6}
+            transparent
+            opacity={0.8}
+          />
+        </mesh>
       </group>
     </Float>
   );
