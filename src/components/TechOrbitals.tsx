@@ -8,12 +8,12 @@ const TechOrbitals = () => {
   const groupRef = useRef<Group>(null);
   
   const technologies = [
-    { name: 'React', position: [3, 0, 0], color: '#61DAFB' },
-    { name: 'Node.js', position: [0, 3, 0], color: '#339933' },
-    { name: 'Python', position: [-3, 0, 0], color: '#3776AB' },
-    { name: 'GitHub', position: [0, -3, 0], color: '#ffffff' },
-    { name: 'AWS', position: [2, 2, 1], color: '#FF9900' },
-    { name: 'Docker', position: [-2, -2, -1], color: '#2496ED' },
+    { name: 'React', position: [3, 0, 0] as [number, number, number], color: '#61DAFB' },
+    { name: 'Node.js', position: [0, 3, 0] as [number, number, number], color: '#339933' },
+    { name: 'Python', position: [-3, 0, 0] as [number, number, number], color: '#3776AB' },
+    { name: 'GitHub', position: [0, -3, 0] as [number, number, number], color: '#ffffff' },
+    { name: 'AWS', position: [2, 2, 1] as [number, number, number], color: '#FF9900' },
+    { name: 'Docker', position: [-2, -2, -1] as [number, number, number], color: '#2496ED' },
   ];
 
   useFrame((state) => {
