@@ -66,7 +66,7 @@ const HeroSection = () => {
                 transition={{ delay: 0.6 }}
                 className="text-responsive-lg text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed"
               >
-                Full-Stack Developer & AI/ML Engineer crafting the future of web experiences
+                Aspiring Developer | AI/ML Enthusiast
               </motion.p>
             </div>
 
