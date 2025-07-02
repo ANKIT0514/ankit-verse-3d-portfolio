@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { Suspense } from 'react';
+import { Github, Linkedin } from 'lucide-react';
 import TechOrbitals from './TechOrbitals';
 import Avatar3D from './Avatar3D';
 
@@ -99,16 +100,25 @@ const HeroSection = () => {
               transition={{ delay: 1 }}
               className="flex space-x-6 sm:space-x-8 justify-center lg:justify-start pt-4"
             >
-              {['GitHub', 'LinkedIn', 'Twitter'].map((social, index) => (
-                <motion.a
-                  key={social}
-                  href="#"
-                  whileHover={{ scale: 1.2, color: "#00ffff" }}
-                  className="text-muted-foreground hover:text-primary transition-colors duration-300 text-responsive-base font-medium min-h-[48px] min-w-[48px] flex items-center justify-center"
-                >
-                  {social}
-                </motion.a>
-              ))}
+              <motion.a
+                href="https://github.com/ANKIT0514"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.2, color: "#00ffff" }}
+                className="text-muted-foreground hover:text-primary transition-colors duration-300 min-h-[48px] min-w-[48px] flex items-center justify-center"
+              >
+                <Github size={24} />
+              </motion.a>
+              
+              <motion.a
+                href="https://www.linkedin.com/in/ankit-chaudhary-a10520249/"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.2, color: "#00ffff" }}
+                className="text-muted-foreground hover:text-primary transition-colors duration-300 min-h-[48px] min-w-[48px] flex items-center justify-center"
+              >
+                <Linkedin size={24} />
+              </motion.a>
             </motion.div>
           </motion.div>
 
