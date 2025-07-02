@@ -6,7 +6,7 @@ import { useState } from 'react';
 
 const Cube3D = ({ activeIndex }: { activeIndex: number }) => {
   const faces = [
-    { text: 'Education', color: '#00ffff' },
+    { text: 'Bachelor of Technology in Computer Science Engineering\nBMS College of Engineering (BMSCE) | Bengaluru, India\nCurrent CGPA: 9.2/10', color: '#00ffff' },
     { text: 'Experience', color: '#ff00ff' },
     { text: 'Skills', color: '#ffff00' },
     { text: 'Achievements', color: '#ff0080' },
@@ -40,7 +40,7 @@ const Cube3D = ({ activeIndex }: { activeIndex: number }) => {
               index === 0 ? Math.PI / 2 : index === 2 ? -Math.PI / 2 : 0,
               0
             ]}
-            fontSize={0.25}
+            fontSize={0.15}
             color={face.color}
             anchorX="center"
             anchorY="middle"
@@ -61,7 +61,7 @@ const AboutSection = () => {
   const cards = [
     {
       title: 'Education',
-      content: 'Computer Science Engineer with specialization in AI/ML and Full-Stack Development. Graduated with honors from top-tier university.',
+      content: 'Pursuing a Bachelor of Technology in Computer Science Engineering, with specializations in Artificial Intelligence & Machine Learning, Blockchain, and Internet of Things (IoT). Currently enrolled at BMSCE, expected to graduate in 2027. Building a strong foundation in emerging technologies through hands-on projects, interdisciplinary coursework, and collaborative research.',
       icon: '🎓'
     },
     {

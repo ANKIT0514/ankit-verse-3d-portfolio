@@ -98,27 +98,39 @@ const HeroSection = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
-              className="flex space-x-6 sm:space-x-8 justify-center lg:justify-start pt-4"
+              className="flex space-x-8 sm:space-x-12 justify-center lg:justify-start pt-4"
             >
-              <motion.a
-                href="https://github.com/ANKIT0514"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.2, color: "#00ffff" }}
-                className="text-muted-foreground hover:text-primary transition-colors duration-300 min-h-[48px] min-w-[48px] flex items-center justify-center"
+              <motion.div
+                whileHover={{ scale: 1.1 }}
+                className="flex flex-col items-center space-y-2"
               >
-                <Github size={24} />
-              </motion.a>
+                <motion.a
+                  href="https://github.com/ANKIT0514"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.2, color: "#00ffff" }}
+                  className="text-muted-foreground hover:text-primary transition-colors duration-300 min-h-[48px] min-w-[48px] flex items-center justify-center"
+                >
+                  <Github size={24} />
+                </motion.a>
+                <span className="text-xs text-muted-foreground">GitHub</span>
+              </motion.div>
               
-              <motion.a
-                href="https://www.linkedin.com/in/ankit-chaudhary-a10520249/"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.2, color: "#00ffff" }}
-                className="text-muted-foreground hover:text-primary transition-colors duration-300 min-h-[48px] min-w-[48px] flex items-center justify-center"
+              <motion.div
+                whileHover={{ scale: 1.1 }}
+                className="flex flex-col items-center space-y-2"
               >
-                <Linkedin size={24} />
-              </motion.a>
+                <motion.a
+                  href="https://www.linkedin.com/in/ankit-chaudhary-a10520249/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.2, color: "#00ffff" }}
+                  className="text-muted-foreground hover:text-primary transition-colors duration-300 min-h-[48px] min-w-[48px] flex items-center justify-center"
+                >
+                  <Linkedin size={24} />
+                </motion.a>
+                <span className="text-xs text-muted-foreground">LinkedIn</span>
+              </motion.div>
             </motion.div>
           </motion.div>
 
