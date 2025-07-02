@@ -40,10 +40,12 @@ const Cube3D = ({ activeIndex }: { activeIndex: number }) => {
               index === 0 ? Math.PI / 2 : index === 2 ? -Math.PI / 2 : 0,
               0
             ]}
-            fontSize={0.15}
+            fontSize={0.12}
             color={face.color}
             anchorX="center"
             anchorY="middle"
+            maxWidth={1.8}
+            textAlign="center"
           >
             {face.text}
           </Text>
