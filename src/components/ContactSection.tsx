@@ -84,7 +84,7 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <p className="font-medium text-responsive-base">Phone</p>
-                    <p className="text-muted-foreground text-responsive-sm">+1 (555) 123-4567</p>
+                    <p className="text-muted-foreground text-responsive-sm">+91 6360871437</p>
                   </div>
                 </motion.div>
 
