@@ -71,7 +71,7 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <p className="font-medium text-responsive-base">Email</p>
-                    <p className="text-muted-foreground text-responsive-sm">ankit@example.com</p>
+                    <p className="text-muted-foreground text-responsive-sm">ankitchauhan1248@gmail.com</p>
                   </div>
                 </motion.div>
 
@@ -97,7 +97,7 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <p className="font-medium text-responsive-base">Location</p>
-                    <p className="text-muted-foreground text-responsive-sm">San Francisco, CA</p>
+                    <p className="text-muted-foreground text-responsive-sm">Bengaluru, India</p>
                   </div>
                 </motion.div>
               </div>
