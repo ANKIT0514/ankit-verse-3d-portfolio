@@ -80,18 +80,21 @@ const HeroSection = () => {
               <motion.button
                 whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(0, 255, 255, 0.5)" }}
                 whileTap={{ scale: 0.95 }}
+                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
                 className="px-6 sm:px-8 py-4 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg hover:shadow-lg transition-all duration-300 text-responsive-base min-h-[52px] w-full sm:w-auto"
               >
                 View Projects
               </motion.button>
               
-              <motion.button
+              <motion.a
+                href="/lovable-uploads/9a9e2e55-b13e-4106-b689-a45e879d1d67.png"
+                download="Ankit_Chaudhary_Resume.png"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-6 sm:px-8 py-4 border border-primary text-primary font-medium rounded-lg hover:bg-primary hover:text-background transition-all duration-300 text-responsive-base min-h-[52px] w-full sm:w-auto"
+                className="px-6 sm:px-8 py-4 border border-primary text-primary font-medium rounded-lg hover:bg-primary hover:text-background transition-all duration-300 text-responsive-base min-h-[52px] w-full sm:w-auto text-center"
               >
                 Download CV
-              </motion.button>
+              </motion.a>
             </motion.div>
 
             <motion.div
