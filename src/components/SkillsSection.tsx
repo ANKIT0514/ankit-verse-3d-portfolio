@@ -58,14 +58,14 @@ const SkillSphere = ({ skill, position, color }: {
 
 const Skills3D = () => {
   const skills = [
-    { name: 'React', level: 95, position: [0, 0, 0] as [number, number, number], color: '#61DAFB' },
-    { name: 'Node.js', level: 90, position: [2.5, 0.8, 0] as [number, number, number], color: '#339933' },
-    { name: 'Python', level: 88, position: [-2.5, 0.8, 0] as [number, number, number], color: '#3776AB' },
-    { name: 'TypeScript', level: 92, position: [1.2, -1.5, 0.8] as [number, number, number], color: '#3178C6' },
-    { name: 'AWS', level: 85, position: [-1.2, -1.5, 0.8] as [number, number, number], color: '#FF9900' },
-    { name: 'Docker', level: 80, position: [0, 1.8, -1.5] as [number, number, number], color: '#2496ED' },
-    { name: 'AI/ML', level: 87, position: [1.8, 0, -1.2] as [number, number, number], color: '#FF6B6B' },
-    { name: 'GraphQL', level: 83, position: [-1.8, 0, -1.2] as [number, number, number], color: '#E10098' },
+    { name: 'Python', level: 90, position: [0, 0, 0] as [number, number, number], color: '#3776AB' },
+    { name: 'React.js', level: 88, position: [2.5, 0.8, 0] as [number, number, number], color: '#61DAFB' },
+    { name: 'Node.js', level: 85, position: [-2.5, 0.8, 0] as [number, number, number], color: '#339933' },
+    { name: 'JavaScript', level: 87, position: [1.2, -1.5, 0.8] as [number, number, number], color: '#F7DF1E' },
+    { name: 'MongoDB', level: 80, position: [-1.2, -1.5, 0.8] as [number, number, number], color: '#47A248' },
+    { name: 'Git', level: 85, position: [0, 1.8, -1.5] as [number, number, number], color: '#F05032' },
+    { name: 'ESP32', level: 75, position: [1.8, 0, -1.2] as [number, number, number], color: '#FF6B6B' },
+    { name: 'Firebase', level: 78, position: [-1.8, 0, -1.2] as [number, number, number], color: '#FFCA28' },
   ];
 
   return (
@@ -96,24 +96,29 @@ const Skills3D = () => {
 const SkillsSection = () => {
   const skillCategories = [
     {
-      title: 'Frontend',
-      skills: ['React', 'Vue.js', 'TypeScript', 'Next.js', 'Tailwind CSS'],
-      icon: '🎨'
+      title: 'Languages',
+      skills: ['Python', 'C++', 'C', 'JavaScript'],
+      icon: '💻'
     },
     {
-      title: 'Backend',
-      skills: ['Node.js', 'Python', 'Express', 'Django', 'GraphQL'],
-      icon: '⚙️'
+      title: 'Web Technologies',
+      skills: ['React.js', 'Node.js', 'Express.js', 'Django', 'HTML', 'CSS'],
+      icon: '🌐'
     },
     {
-      title: 'AI/ML',
-      skills: ['TensorFlow', 'PyTorch', 'Scikit-learn', 'OpenCV', 'Hugging Face'],
-      icon: '🤖'
+      title: 'Databases',
+      skills: ['MongoDB', 'SQL', 'PostgreSQL'],
+      icon: '🗄️'
     },
     {
-      title: 'DevOps',
-      skills: ['AWS', 'Docker', 'Kubernetes', 'CI/CD', 'Terraform'],
-      icon: '☁️'
+      title: 'Tools & Platforms',
+      skills: ['Git', 'GitHub', 'VS Code', 'Postman', 'Figma', 'Firebase', 'Linux'],
+      icon: '🛠️'
+    },
+    {
+      title: 'Hardware & IoT',
+      skills: ['ESP32', 'Raspberry Pi', 'Arduino UNO'],
+      icon: '⚡'
     }
   ];
 

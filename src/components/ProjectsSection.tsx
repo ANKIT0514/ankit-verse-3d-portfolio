@@ -82,44 +82,23 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
 const ProjectsSection = () => {
   const projects = [
     {
-      title: 'AI-Powered E-Commerce',
-      description: 'Full-stack e-commerce platform with AI-driven product recommendations, real-time chat support, and advanced analytics dashboard.',
-      technologies: ['React', 'Node.js', 'Python', 'TensorFlow', 'MongoDB', 'Socket.io'],
+      title: 'Dormly – Full-Stack Hostel Marketplace Web App',
+      description: 'A scalable web platform enabling hostel students to buy/sell used items, with features like authentication, product listing, and real-time filtering using RESTful APIs.',
+      technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'JavaScript'],
       github: '#',
       demo: '#',
     },
     {
-      title: 'Smart City Dashboard',
-      description: 'IoT data visualization platform for smart city management with real-time monitoring, predictive analytics, and citizen engagement tools.',
-      technologies: ['Vue.js', 'Express', 'PostgreSQL', 'D3.js', 'AWS IoT', 'Docker'],
+      title: 'Smart Inventory Management System – IoT + Web Integration',
+      description: 'Engineered a real-time inventory tracker using ESP32 and sensors to monitor stock quantity and weight, syncing data with a backend server for automated logging.',
+      technologies: ['ESP32', 'C++', 'Load Sensor', 'Ultrasonic Sensor', 'Firebase', 'REST APIs'],
       github: '#',
       demo: '#',
     },
     {
-      title: 'Neural Network Visualizer',
-      description: 'Interactive 3D visualization tool for neural networks with real-time training monitoring and architecture exploration.',
-      technologies: ['React', 'Three.js', 'Python', 'PyTorch', 'WebGL', 'FastAPI'],
-      github: '#',
-      demo: '#',
-    },
-    {
-      title: 'Blockchain Voting System',
-      description: 'Secure, transparent voting platform built on blockchain with smart contracts and mobile-first design.',
-      technologies: ['Solidity', 'Web3.js', 'React Native', 'Ethereum', 'IPFS', 'Truffle'],
-      github: '#',
-      demo: '#',
-    },
-    {
-      title: 'OpenSource DevTools',
-      description: 'Collection of developer productivity tools with 10k+ GitHub stars, including CLI utilities and VS Code extensions.',
-      technologies: ['TypeScript', 'Node.js', 'Electron', 'CLI', 'VS Code API', 'Jest'],
-      github: '#',
-      demo: '#',
-    },
-    {
-      title: 'AR Learning Platform',
-      description: 'Augmented reality educational platform for STEM subjects with interactive 3D models and collaborative learning.',
-      technologies: ['Unity', 'C#', 'ARCore', 'WebRTC', 'Firebase', 'Blender'],
+      title: 'ExNote – Scalable Notes Sharing Platform',
+      description: 'A responsive notes-sharing website for engineering students, used by 3500+ users across branches and semesters, with search, filtering, and dynamic routing.',
+      technologies: ['React.js', 'TypeScript', 'Firebase', 'CSS Modules', 'GitHub', 'Vercel'],
       github: '#',
       demo: '#',
     }
