@@ -80,13 +80,16 @@ const HeroSection = () => {
               <motion.button
                 whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(0, 255, 255, 0.5)" }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => {
+                onClick={(e) => {
+                  e.preventDefault();
+                  console.log('View Projects clicked');
                   const projectsSection = document.getElementById('projects');
+                  console.log('Projects section found:', projectsSection);
                   if (projectsSection) {
                     projectsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }
                 }}
-                className="px-6 sm:px-8 py-4 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg hover:shadow-lg transition-all duration-300 text-responsive-base min-h-[52px] w-full sm:w-auto"
+                className="px-6 sm:px-8 py-4 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg hover:shadow-lg transition-all duration-300 text-responsive-base min-h-[52px] w-full sm:w-auto cursor-pointer z-10 relative"
               >
                 View Projects
               </motion.button>
@@ -96,7 +99,8 @@ const HeroSection = () => {
                 download="Ankit_Chaudhary_Resume.png"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-6 sm:px-8 py-4 border border-primary text-primary font-medium rounded-lg hover:bg-primary hover:text-background transition-all duration-300 text-responsive-base min-h-[52px] w-full sm:w-auto text-center"
+                onClick={() => console.log('Download CV clicked')}
+                className="px-6 sm:px-8 py-4 border border-primary text-primary font-medium rounded-lg hover:bg-primary hover:text-background transition-all duration-300 text-responsive-base min-h-[52px] w-full sm:w-auto text-center cursor-pointer z-10 relative"
               >
                 Download CV
               </motion.a>
@@ -116,8 +120,9 @@ const HeroSection = () => {
                   href="https://leetcode.com/u/reddragoadap/"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => console.log('LeetCode clicked')}
                   whileHover={{ scale: 1.2, color: "#00ffff" }}
-                  className="text-muted-foreground hover:text-primary transition-colors duration-300 min-h-[48px] min-w-[48px] flex items-center justify-center"
+                  className="text-muted-foreground hover:text-primary transition-colors duration-300 min-h-[48px] min-w-[48px] flex items-center justify-center cursor-pointer z-10 relative"
                 >
                   <Code size={24} />
                 </motion.a>
@@ -132,8 +137,9 @@ const HeroSection = () => {
                   href="https://www.linkedin.com/in/ankit-chaudhary-a10520249/"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => console.log('LinkedIn clicked')}
                   whileHover={{ scale: 1.2, color: "#00ffff" }}
-                  className="text-muted-foreground hover:text-primary transition-colors duration-300 min-h-[48px] min-w-[48px] flex items-center justify-center"
+                  className="text-muted-foreground hover:text-primary transition-colors duration-300 min-h-[48px] min-w-[48px] flex items-center justify-center cursor-pointer z-10 relative"
                 >
                   <Linkedin size={24} />
                 </motion.a>
