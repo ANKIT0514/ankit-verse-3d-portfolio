@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { Suspense } from 'react';
-import { Github, Linkedin } from 'lucide-react';
+import { Code, Linkedin } from 'lucide-react';
 import TechOrbitals from './TechOrbitals';
 import Avatar3D from './Avatar3D';
 
@@ -113,15 +113,15 @@ const HeroSection = () => {
                 className="flex flex-col items-center space-y-2"
               >
                 <motion.a
-                  href="https://github.com/ANKIT0514"
+                  href="https://leetcode.com/u/reddragoadap/"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.2, color: "#00ffff" }}
                   className="text-muted-foreground hover:text-primary transition-colors duration-300 min-h-[48px] min-w-[48px] flex items-center justify-center"
                 >
-                  <Github size={24} />
+                  <Code size={24} />
                 </motion.a>
-                <span className="text-xs text-muted-foreground">GitHub</span>
+                <span className="text-xs text-muted-foreground">LeetCode</span>
               </motion.div>
               
               <motion.div
