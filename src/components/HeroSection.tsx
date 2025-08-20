@@ -66,16 +66,12 @@ const HeroSection = () => {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.6 }}
-                  className="relative"
                 >
-                  <div className="w-24 h-32 sm:w-28 sm:h-36 lg:w-32 lg:h-40 rounded-lg overflow-hidden border-2 border-primary/50 bg-background/20 backdrop-blur-sm shadow-lg">
-                    <img 
-                      src="/lovable-uploads/b07c3677-468d-4090-8a7e-78cfb41c62b4.png" 
-                      alt="Ankit Chaudhary" 
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
-                  </div>
+                  <img 
+                    src="/lovable-uploads/b07c3677-468d-4090-8a7e-78cfb41c62b4.png" 
+                    alt="Ankit Chaudhary" 
+                    className="w-24 h-32 sm:w-28 sm:h-36 lg:w-32 lg:h-40 object-cover rounded-lg"
+                  />
                 </motion.div>
               </div>
               
