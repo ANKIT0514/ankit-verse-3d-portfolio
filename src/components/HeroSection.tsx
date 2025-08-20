@@ -48,18 +48,36 @@ const HeroSection = () => {
                 Hello, I'm
               </motion.h2>
               
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="text-responsive-4xl sm:text-responsive-5xl lg:text-responsive-6xl font-bold cyber-text-glow leading-tight"
-              >
-                Ankit
-                <br className="sm:hidden" />
-                <span className="sm:ml-2 lg:ml-0 block sm:inline bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                  Chaudhary
-                </span>
-              </motion.h1>
+              <div className="flex flex-col lg:flex-row items-center lg:items-end gap-6 lg:gap-8">
+                <motion.h1
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="text-responsive-4xl sm:text-responsive-5xl lg:text-responsive-6xl font-bold cyber-text-glow leading-tight text-center lg:text-left"
+                >
+                  Ankit
+                  <br className="sm:hidden" />
+                  <span className="sm:ml-2 lg:ml-0 block sm:inline bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    Chaudhary
+                  </span>
+                </motion.h1>
+                
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.6 }}
+                  className="relative"
+                >
+                  <div className="w-24 h-32 sm:w-28 sm:h-36 lg:w-32 lg:h-40 rounded-lg overflow-hidden border-2 border-primary/50 bg-background/20 backdrop-blur-sm shadow-lg">
+                    <img 
+                      src="/lovable-uploads/b07c3677-468d-4090-8a7e-78cfb41c62b4.png" 
+                      alt="Ankit Chaudhary" 
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
+                  </div>
+                </motion.div>
+              </div>
               
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
