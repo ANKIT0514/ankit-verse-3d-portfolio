@@ -61,7 +61,7 @@ const ContactSection = () => {
             <div className="hologram-card p-6 sm:p-8 rounded-2xl">
               <h3 className="text-responsive-2xl font-bold text-primary mb-6">Get In Touch</h3>
               
-              <div className="space-y-6">
+              <div className="flex flex-col space-y-6">
                 <motion.a 
                   href="mailto:ankitchauhan1248@gmail.com"
                   className="flex items-center space-x-4 hover:scale-105 transition-transform duration-300 cursor-pointer"
