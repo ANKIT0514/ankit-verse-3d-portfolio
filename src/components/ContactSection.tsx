@@ -103,21 +103,6 @@ const ContactSection = () => {
                 </motion.div>
               </div>
 
-              <div className="mt-8 pt-8 border-t border-border/50">
-                <h4 className="text-responsive-lg font-medium mb-4 text-primary">Follow Me</h4>
-                <div className="flex space-x-4">
-                  {['GitHub', 'LinkedIn', 'Twitter', 'Medium'].map((social) => (
-                    <motion.a
-                      key={social}
-                      href="#"
-                      whileHover={{ scale: 1.2, rotate: 360 }}
-                      className="w-12 h-12 bg-gradient-to-r from-primary/20 to-secondary/20 border border-primary/30 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-background transition-all duration-300"
-                    >
-                      {social[0]}
-                    </motion.a>
-                  ))}
-                </div>
-              </div>
             </div>
           </motion.div>
 
