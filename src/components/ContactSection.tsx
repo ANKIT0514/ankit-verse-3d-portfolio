@@ -62,8 +62,9 @@ const ContactSection = () => {
               <h3 className="text-responsive-2xl font-bold text-primary mb-6">Get In Touch</h3>
               
               <div className="space-y-6">
-                <motion.div 
-                  className="flex items-center space-x-4 hover:scale-105 transition-transform duration-300"
+                <motion.a 
+                  href="mailto:ankitchauhan1248@gmail.com"
+                  className="flex items-center space-x-4 hover:scale-105 transition-transform duration-300 cursor-pointer"
                   whileHover={{ x: 10 }}
                 >
                   <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
@@ -71,9 +72,9 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <p className="font-medium text-responsive-base">Email</p>
-                    <p className="text-muted-foreground text-responsive-sm">ankitchauhan1248@gmail.com</p>
+                    <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">ankitchauhan1248@gmail.com</p>
                   </div>
-                </motion.div>
+                </motion.a>
 
                 <motion.div 
                   className="flex items-center space-x-4 hover:scale-105 transition-transform duration-300"
