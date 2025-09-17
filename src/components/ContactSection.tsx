@@ -61,44 +61,44 @@ const ContactSection = () => {
             <div className="hologram-card p-6 sm:p-8 rounded-2xl">
               <h3 className="text-responsive-2xl font-bold text-primary mb-6">Get In Touch</h3>
               
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
+              <div className="space-y-6">
                 <motion.a 
                   href="mailto:ankitchauhan1248@gmail.com"
-                  className="flex items-center space-x-3 hover:scale-105 transition-transform duration-300 cursor-pointer"
+                  className="flex items-center space-x-4 hover:scale-105 transition-transform duration-300 cursor-pointer"
                   whileHover={{ x: 10 }}
                 >
-                  <div className="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-background font-bold text-sm">@</span>
+                  <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
+                    <span className="text-background font-bold">@</span>
                   </div>
                   <div>
-                    <p className="font-medium text-responsive-sm">Email</p>
-                    <p className="text-muted-foreground text-xs hover:text-primary transition-colors">ankitchauhan1248@gmail.com</p>
+                    <p className="font-medium text-responsive-base">Email</p>
+                    <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">ankitchauhan1248@gmail.com</p>
                   </div>
                 </motion.a>
 
                 <motion.div 
-                  className="flex items-center space-x-3 hover:scale-105 transition-transform duration-300"
+                  className="flex items-center space-x-4 hover:scale-105 transition-transform duration-300"
                   whileHover={{ x: 10 }}
                 >
-                  <div className="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-background font-bold text-sm">📱</span>
+                  <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
+                    <span className="text-background font-bold">📱</span>
                   </div>
                   <div>
-                    <p className="font-medium text-responsive-sm">Phone</p>
-                    <p className="text-muted-foreground text-xs">+91 6360871437</p>
+                    <p className="font-medium text-responsive-base">Phone</p>
+                    <p className="text-muted-foreground text-responsive-sm">+91 6360871437</p>
                   </div>
                 </motion.div>
 
                 <motion.div 
-                  className="flex items-center space-x-3 hover:scale-105 transition-transform duration-300"
+                  className="flex items-center space-x-4 hover:scale-105 transition-transform duration-300"
                   whileHover={{ x: 10 }}
                 >
-                  <div className="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-background font-bold text-sm">📍</span>
+                  <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
+                    <span className="text-background font-bold">📍</span>
                   </div>
                   <div>
-                    <p className="font-medium text-responsive-sm">Location</p>
-                    <p className="text-muted-foreground text-xs">Bengaluru, India</p>
+                    <p className="font-medium text-responsive-base">Location</p>
+                    <p className="text-muted-foreground text-responsive-sm">Bengaluru, India</p>
                   </div>
                 </motion.div>
               </div>
