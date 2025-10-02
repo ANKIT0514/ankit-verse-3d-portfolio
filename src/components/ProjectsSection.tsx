@@ -85,21 +85,16 @@ const ProjectsSection = () => {
       title: 'Dormly – Full-Stack Hostel Marketplace Web App',
       description: 'A scalable web platform enabling hostel students to buy/sell used items, with features like authentication, product listing, and real-time filtering using RESTful APIs.',
       technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'JavaScript'],
-      github: '#',
-      demo: '#',
     },
     {
       title: 'Smart Inventory Management System – IoT + Web Integration',
       description: 'Engineered a real-time inventory tracker using ESP32 and sensors to monitor stock quantity and weight, syncing data with a backend server for automated logging.',
       technologies: ['ESP32', 'C++', 'Load Sensor', 'Ultrasonic Sensor', 'Firebase', 'REST APIs'],
-      github: '#',
-      demo: '#',
     },
     {
       title: 'ExNote – Scalable Notes Sharing Platform',
       description: 'A responsive notes-sharing website for engineering students, used by 3500+ users across branches and semesters, with search, filtering, and dynamic routing.',
       technologies: ['React.js', 'TypeScript', 'Firebase', 'CSS Modules', 'GitHub', 'Vercel'],
-      github: '#',
       demo: 'https://exnote.vercel.app',
     }
   ];
