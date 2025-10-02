@@ -1,4 +1,3 @@
-
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { ExternalLink, Github } from 'lucide-react';
@@ -26,20 +25,24 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
                 {project.title}
               </h3>
               <div className="flex space-x-3 flex-shrink-0">
-                <motion.a
-                  href={project.github}
-                  whileHover={{ scale: 1.2, rotate: 360 }}
-                  className="p-2 rounded-full bg-primary/20 text-primary hover:bg-primary hover:text-background transition-all duration-300 min-w-[44px] min-h-[44px] flex items-center justify-center"
-                >
-                  <Github size={20} />
-                </motion.a>
-                <motion.a
-                  href={project.demo}
-                  whileHover={{ scale: 1.2, rotate: 360 }}
-                  className="p-2 rounded-full bg-secondary/20 text-secondary hover:bg-secondary hover:text-background transition-all duration-300 min-w-[44px] min-h-[44px] flex items-center justify-center"
-                >
-                  <ExternalLink size={20} />
-                </motion.a>
+                {project.github && (
+                  <motion.a
+                    href={project.github}
+                    whileHover={{ scale: 1.2, rotate: 360 }}
+                    className="p-2 rounded-full bg-primary/20 text-primary hover:bg-primary hover:text-background transition-all duration-300 min-w-[44px] min-h-[44px] flex items-center justify-center"
+                  >
+                    <Github size={20} />
+                  </motion.a>
+                )}
+                {project.demo && (
+                  <motion.a
+                    href={project.demo}
+                    whileHover={{ scale: 1.2, rotate: 360 }}
+                    className="p-2 rounded-full bg-secondary/20 text-secondary hover:bg-secondary hover:text-background transition-all duration-300 min-w-[44px] min-h-[44px] flex items-center justify-center"
+                  >
+                    <ExternalLink size={20} />
+                  </motion.a>
+                )}
               </div>
             </div>
             
@@ -85,17 +88,19 @@ const ProjectsSection = () => {
       title: 'Dormly – Full-Stack Hostel Marketplace Web App',
       description: 'A scalable web platform enabling hostel students to buy/sell used items, with features like authentication, product listing, and real-time filtering using RESTful APIs.',
       technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'JavaScript'],
+      // no github, no demo → no icons
     },
     {
       title: 'Smart Inventory Management System – IoT + Web Integration',
       description: 'Engineered a real-time inventory tracker using ESP32 and sensors to monitor stock quantity and weight, syncing data with a backend server for automated logging.',
       technologies: ['ESP32', 'C++', 'Load Sensor', 'Ultrasonic Sensor', 'Firebase', 'REST APIs'],
+      // no github, no demo → no icons
     },
     {
       title: 'ExNote – Scalable Notes Sharing Platform',
       description: 'A responsive notes-sharing website for engineering students, used by 3500+ users across branches and semesters, with search, filtering, and dynamic routing.',
       technologies: ['React.js', 'TypeScript', 'Firebase', 'CSS Modules', 'GitHub', 'Vercel'],
-      demo: 'https://exnote.vercel.app',
+      demo: 'https://exnote.vercel.app', // only demo → only ExternalLink icon
     }
   ];
 
