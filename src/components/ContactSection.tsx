@@ -1,4 +1,3 @@
-
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -19,7 +18,7 @@ const ContactSection = () => {
     // Simulate form submission
     await new Promise(resolve => setTimeout(resolve, 2000));
     
-    toast.success('Message sent successfully! I\'ll get back to you soon.');
+    toast.success("Message sent successfully! I'll get back to you soon.");
     setFormData({ name: '', email: '', subject: '', message: '' });
     setIsSubmitting(false);
   };
@@ -34,6 +33,7 @@ const ContactSection = () => {
   return (
     <section id="contact" className="py-16 sm:py-20 lg:py-24 xl:py-32 relative">
       <div className="container mx-auto">
+        {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -51,6 +51,7 @@ const ContactSection = () => {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+          {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -62,50 +63,81 @@ const ContactSection = () => {
               <h3 className="text-responsive-2xl font-bold text-primary mb-6">Get In Touch</h3>
               
               <div className="flex flex-col space-y-6">
-                <motion.a 
-                  href="mailto:ankitchauhan1248@gmail.com"
-                  className="flex items-center space-x-4 hover:scale-105 transition-transform duration-300 cursor-pointer"
-                  whileHover={{ x: 10 }}
+                {/* Email */}
+                <motion.div
+                  whileHover={{ x: 10, scale: 1.02, boxShadow: "0 0 20px rgba(0, 255, 255, 0.4)" }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ duration: 0.3 }}
+                  className="rounded-xl"
                 >
-                  <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-background font-bold">@</span>
-                  </div>
-                  <div>
-                    <p className="font-medium text-responsive-base">Email</p>
-                    <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">ankitchauhan1248@gmail.com</p>
-                  </div>
-                </motion.a>
-
-                <motion.div 
-                  className="flex items-center space-x-4 hover:scale-105 transition-transform duration-300"
-                  whileHover={{ x: 10 }}
-                >
-                  <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-background font-bold">📱</span>
-                  </div>
-                  <div>
-                    <p className="font-medium text-responsive-base">Phone</p>
-                    <p className="text-muted-foreground text-responsive-sm">+91 6360871437</p>
-                  </div>
+                  <a
+                    href="mailto:ankitchauhan1248@gmail.com"
+                    className="flex items-center space-x-4 cursor-pointer p-2 rounded-xl"
+                  >
+                    <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
+                      <span className="text-background font-bold">@</span>
+                    </div>
+                    <div>
+                      <p className="font-medium text-responsive-base">Email</p>
+                      <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">
+                        ankitchauhan1248@gmail.com
+                      </p>
+                    </div>
+                  </a>
                 </motion.div>
 
-                <motion.div 
-                  className="flex items-center space-x-4 hover:scale-105 transition-transform duration-300"
-                  whileHover={{ x: 10 }}
+                {/* Phone */}
+                <motion.div
+                  whileHover={{ x: 10, scale: 1.02, boxShadow: "0 0 20px rgba(0, 255, 255, 0.4)" }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ duration: 0.3 }}
+                  className="rounded-xl"
                 >
-                  <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-background font-bold">📍</span>
-                  </div>
-                  <div>
-                    <p className="font-medium text-responsive-base">Location</p>
-                    <p className="text-muted-foreground text-responsive-sm">Bengaluru, India</p>
-                  </div>
+                  <a
+                    href="tel:+916360871437"
+                    className="flex items-center space-x-4 cursor-pointer p-2 rounded-xl"
+                  >
+                    <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
+                      <span className="text-background font-bold">📱</span>
+                    </div>
+                    <div>
+                      <p className="font-medium text-responsive-base">Phone</p>
+                      <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">
+                        +91 6360871437
+                      </p>
+                    </div>
+                  </a>
+                </motion.div>
+
+                {/* Location */}
+                <motion.div
+                  whileHover={{ x: 10, scale: 1.02, boxShadow: "0 0 20px rgba(0, 255, 255, 0.4)" }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ duration: 0.3 }}
+                  className="rounded-xl"
+                >
+                  <a
+                    href="https://www.google.com/maps/place/Basavanagudi,+Bengaluru,+Karnataka"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center space-x-4 cursor-pointer p-2 rounded-xl"
+                  >
+                    <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
+                      <span className="text-background font-bold">📍</span>
+                    </div>
+                    <div>
+                      <p className="font-medium text-responsive-base">Location</p>
+                      <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">
+                        Basavanagudi, Bengaluru, India
+                      </p>
+                    </div>
+                  </a>
                 </motion.div>
               </div>
-
             </div>
           </motion.div>
 
+          {/* Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
