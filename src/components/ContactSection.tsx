@@ -75,9 +75,9 @@ const ContactSection = () => {
                     className="flex items-center space-x-4 cursor-pointer p-2 rounded-xl"
                   >
                     <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
-                      <span className="text-background font-bold">@</span>
+                      <span className="text-background font-bold text-xl leading-none">@</span>
                     </div>
-                    <div>
+                    <div className="flex flex-col justify-center">
                       <p className="font-medium text-responsive-base">Email</p>
                       <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">
                         ankitchauhan1248@gmail.com
@@ -98,9 +98,9 @@ const ContactSection = () => {
                     className="flex items-center space-x-4 cursor-pointer p-2 rounded-xl"
                   >
                     <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
-                      <span className="text-background font-bold">📱</span>
+                      <span className="text-background font-bold text-xl leading-none">📱</span>
                     </div>
-                    <div>
+                    <div className="flex flex-col justify-center">
                       <p className="font-medium text-responsive-base">Phone</p>
                       <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">
                         +91 6360871437
@@ -117,18 +117,18 @@ const ContactSection = () => {
                   className="rounded-xl"
                 >
                   <a
-                    href="https://www.google.com/maps/place/Basavanagudi,+Bengaluru,+Karnataka"
+                    href="https://maps.app.goo.gl/L9dzFpkqEadPzDJq9?g_st=aw"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center space-x-4 cursor-pointer p-2 rounded-xl"
                   >
                     <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
-                      <span className="text-background font-bold">📍</span>
+                      <span className="text-background font-bold text-xl leading-none">📍</span>
                     </div>
-                    <div>
+                    <div className="flex flex-col justify-center">
                       <p className="font-medium text-responsive-base">Location</p>
                       <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">
-                        Basavanagudi, Bengaluru, India
+                         Bengaluru, India
                       </p>
                     </div>
                   </a>
