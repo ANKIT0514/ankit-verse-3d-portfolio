@@ -14,10 +14,10 @@ const ContactSection = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     await new Promise(resolve => setTimeout(resolve, 2000));
-    
+
     toast.success("Message sent successfully! I'll get back to you soon.");
     setFormData({ name: '', email: '', subject: '', message: '' });
     setIsSubmitting(false);
@@ -61,78 +61,57 @@ const ContactSection = () => {
           >
             <div className="hologram-card p-6 sm:p-8 rounded-2xl">
               <h3 className="text-responsive-2xl font-bold text-primary mb-6">Get In Touch</h3>
-              
+
               <div className="flex flex-col space-y-6">
                 {/* Email */}
-                <motion.div
-                  whileHover={{ x: 10, scale: 1.02, boxShadow: "0 0 20px rgba(0, 255, 255, 0.4)" }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  className="rounded-xl"
+                <a
+                  href="mailto:ankitchauhan1248@gmail.com"
+                  className="flex items-center cursor-pointer p-2 rounded-xl hover:translate-x-2 transition-transform"
                 >
-                  <a
-                    href="mailto:ankitchauhan1248@gmail.com"
-                    className="flex items-center space-x-4 cursor-pointer p-2 rounded-xl"
-                  >
-                    <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
-                      <span className="text-background font-bold text-xl leading-none">@</span>
-                    </div>
-                    <div className="flex flex-col justify-center">
-                      <p className="font-medium text-responsive-base">Email</p>
-                      <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">
-                        ankitchauhan1248@gmail.com
-                      </p>
-                    </div>
-                  </a>
-                </motion.div>
+                  <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
+                    <span className="text-background font-bold text-xl leading-none">@</span>
+                  </div>
+                  <div className="ml-4">
+                    <p className="font-medium text-responsive-base">Email</p>
+                    <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">
+                      ankitchauhan1248@gmail.com
+                    </p>
+                  </div>
+                </a>
 
                 {/* Phone */}
-                <motion.div
-                  whileHover={{ x: 10, scale: 1.02, boxShadow: "0 0 20px rgba(0, 255, 255, 0.4)" }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  className="rounded-xl"
+                <a
+                  href="tel:+916360871437"
+                  className="flex items-center cursor-pointer p-2 rounded-xl hover:translate-x-2 transition-transform"
                 >
-                  <a
-                    href="tel:+916360871437"
-                    className="flex items-center space-x-4 cursor-pointer p-2 rounded-xl"
-                  >
-                    <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
-                      <span className="text-background font-bold text-xl leading-none">📱</span>
-                    </div>
-                    <div className="flex flex-col justify-center">
-                      <p className="font-medium text-responsive-base">Phone</p>
-                      <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">
-                        +91 6360871437
-                      </p>
-                    </div>
-                  </a>
-                </motion.div>
+                  <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
+                    <span className="text-background font-bold text-xl leading-none">📱</span>
+                  </div>
+                  <div className="ml-4">
+                    <p className="font-medium text-responsive-base">Phone</p>
+                    <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">
+                      +91 6360871437
+                    </p>
+                  </div>
+                </a>
 
                 {/* Location */}
-                <motion.div
-                  whileHover={{ x: 10, scale: 1.02, boxShadow: "0 0 20px rgba(0, 255, 255, 0.4)" }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  className="rounded-xl"
+                <a
+                  href="https://maps.app.goo.gl/L9dzFpkqEadPzDJq9?g_st=aw"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center cursor-pointer p-2 rounded-xl hover:translate-x-2 transition-transform"
                 >
-                  <a
-                    href="https://maps.app.goo.gl/L9dzFpkqEadPzDJq9?g_st=aw"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center space-x-4 cursor-pointer p-2 rounded-xl"
-                  >
-                    <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
-                      <span className="text-background font-bold text-xl leading-none">📍</span>
-                    </div>
-                    <div className="flex flex-col justify-center">
-                      <p className="font-medium text-responsive-base">Location</p>
-                      <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">
-                         Bengaluru, India
-                      </p>
-                    </div>
-                  </a>
-                </motion.div>
+                  <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center flex-shrink-0">
+                    <span className="text-background font-bold text-xl leading-none">📍</span>
+                  </div>
+                  <div className="ml-4">
+                    <p className="font-medium text-responsive-base">Location</p>
+                    <p className="text-muted-foreground text-responsive-sm hover:text-primary transition-colors">
+                      Basavanagudi, Bengaluru, India
+                    </p>
+                  </div>
+                </a>
               </div>
             </div>
           </motion.div>
@@ -146,7 +125,7 @@ const ContactSection = () => {
           >
             <form onSubmit={handleSubmit} className="hologram-card p-6 sm:p-8 rounded-2xl space-y-6">
               <h3 className="text-responsive-2xl font-bold text-primary mb-6">Send Message</h3>
-              
+
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-responsive-base font-medium mb-2">Name</label>
@@ -160,7 +139,7 @@ const ContactSection = () => {
                     placeholder="Your Name"
                   />
                 </div>
-                
+
                 <div>
                   <label className="block text-responsive-base font-medium mb-2">Email</label>
                   <input
