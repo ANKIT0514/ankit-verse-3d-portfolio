@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { Suspense } from 'react';
-import { Code, Linkedin } from 'lucide-react';
+import { Code, Linkedin, Github } from 'lucide-react';
 import TechOrbitals from './TechOrbitals';
 import Avatar3D from './Avatar3D';
 
@@ -158,6 +158,23 @@ const HeroSection = () => {
                   <Linkedin size={24} />
                 </motion.a>
                 <span className="text-xs text-muted-foreground">LinkedIn</span>
+              </motion.div>
+              
+              <motion.div
+                whileHover={{ scale: 1.1 }}
+                className="flex flex-col items-center space-y-2"
+              >
+                <motion.a
+                  href="https://github.com/ANKIT0514"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => console.log('GitHub clicked')}
+                  whileHover={{ scale: 1.2, color: "#00ffff" }}
+                  className="text-muted-foreground hover:text-primary transition-colors duration-300 min-h-[48px] min-w-[48px] flex items-center justify-center cursor-pointer z-10 relative"
+                >
+                  <Github size={24} />
+                </motion.a>
+                <span className="text-xs text-muted-foreground">GitHub</span>
               </motion.div>
             </motion.div>
           </motion.div>
