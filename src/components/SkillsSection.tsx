@@ -191,9 +191,6 @@ const SkillsSection = () => {
             <div className="relative h-full rounded-xl lg:rounded-2xl overflow-hidden border border-primary/20">
               <Skills3D />
             </div>
-            <div className="absolute bottom-4 left-4 right-4 text-center text-responsive-sm text-muted-foreground">
-              Interactive 3D Skills Visualization
-            </div>
           </motion.div>
         </div>
       </div>
