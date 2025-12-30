@@ -83,6 +83,8 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
 };
 
 const ProjectsSection = () => {
+  const [showAll, setShowAll] = useState(false);
+  
   const projects = [
     {
       title: 'SkillSwap – Peer-to-Peer Skill Exchange Platform',
@@ -107,6 +109,8 @@ const ProjectsSection = () => {
     }
   ];
 
+  const displayedProjects = showAll ? projects : projects.slice(0, 3);
+
   return (
     <section id="projects" className="py-16 sm:py-20 lg:py-24 xl:py-32 relative">
       <div className="container mx-auto">
@@ -127,26 +131,29 @@ const ProjectsSection = () => {
         </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {projects.map((project, index) => (
+          {displayedProjects.map((project, index) => (
             <ProjectCard key={index} project={project} index={index} />
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mt-12"
-        >
-          <motion.button
-            whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(0, 255, 255, 0.5)" }}
-            whileTap={{ scale: 0.95 }}
-            className="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg hover:shadow-lg transition-all duration-300 text-responsive-base min-h-[52px]"
+        {projects.length > 3 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            viewport={{ once: true }}
+            className="text-center mt-12"
           >
-            View All Projects
-          </motion.button>
-        </motion.div>
+            <motion.button
+              onClick={() => setShowAll(!showAll)}
+              whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(0, 255, 255, 0.5)" }}
+              whileTap={{ scale: 0.95 }}
+              className="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-background font-medium rounded-lg hover:shadow-lg transition-all duration-300 text-responsive-base min-h-[52px]"
+            >
+              {showAll ? 'Show Less' : 'View All Projects'}
+            </motion.button>
+          </motion.div>
+        )}
       </div>
     </section>
   );
