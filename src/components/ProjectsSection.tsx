@@ -90,6 +90,7 @@ const ProjectsSection = () => {
       title: 'SkillSwap – Peer-to-Peer Skill Exchange Platform',
       description: 'A modern web platform enabling students to exchange skills and knowledge with real-time chat and AI-powered matchmaking to suggest ideal learning partners.',
       technologies: ['React.js', 'Node.js', 'MongoDB', 'Socket.io', 'OpenAI API', 'Tailwind CSS'],
+      github: 'https://github.com/ANKIT0514/SkillSwap-Platform',
     },
     {
       title: 'Dormly – Full-Stack Hostel Marketplace Web App',
