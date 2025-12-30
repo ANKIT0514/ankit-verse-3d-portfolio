@@ -62,7 +62,7 @@ const ContactSection = () => {
             <div className="hologram-card p-6 sm:p-8 rounded-2xl">
               <h3 className="text-responsive-2xl font-bold text-primary mb-6">Get In Touch</h3>
 
-              <div className="flex flex-col space-y-6">
+              <div className="flex flex-col space-y-6 items-start">
                 {/* Email */}
                 <a
                   href="mailto:ankitchauhan1248@gmail.com"
