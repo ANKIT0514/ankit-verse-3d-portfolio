@@ -94,7 +94,7 @@ const ProjectsSection = () => {
     },
     {
       title: 'Dormly – Full-Stack Hostel Marketplace Web App',
-      description: 'A scalable web platform enabling hostel students to buy/sell used items, with features like authentication, product listing, and real-time filtering using RESTful APIs.',
+      description: 'A scalable web platform enabling hostel students to buy/sell used items, with features like authentication, product listing, and real-time filtering.',
       technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript'],
     },
     {
