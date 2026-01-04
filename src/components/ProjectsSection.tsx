@@ -89,7 +89,7 @@ const ProjectsSection = () => {
     {
       title: 'SkillSwap – Peer-to-Peer Skill Exchange Platform',
       description: 'A modern web platform enabling students to exchange skills and knowledge with real-time chat and AI-powered matchmaking to suggest ideal learning partners.',
-      technologies: ['React.js', 'Node.js', 'MongoDB', 'Socket.io', 'OpenAI API', 'Tailwind CSS'],
+      technologies: ['React.js', 'Node.js', 'MongoDB', 'Socket.io', 'Tailwind CSS'],
       github: 'https://github.com/ANKIT0514/SkillSwap-Platform',
     },
     {
@@ -100,7 +100,7 @@ const ProjectsSection = () => {
     {
       title: 'Smart Inventory Management System – IoT + Web Integration',
       description: 'Engineered a real-time inventory tracker using ESP32 and sensors to monitor stock quantity and weight, syncing data with a backend server for automated logging.',
-      technologies: ['ESP32', 'C++', 'Load Sensor', 'Ultrasonic Sensor', 'Firebase', 'REST APIs'],
+      technologies: ['ESP32', 'C++', 'Load Sensor', 'Ultrasonic Sensor', 'REST APIs'],
     },
     {
       title: 'ExNote – Scalable Notes Sharing Platform',
