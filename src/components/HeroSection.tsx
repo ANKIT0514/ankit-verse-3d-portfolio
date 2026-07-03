@@ -111,8 +111,8 @@ const HeroSection = () => {
               </motion.button>
               
               <motion.a
-                href="/lovable-uploads/9a9e2e55-b13e-4106-b689-a45e879d1d67.png"
-                download="Ankit_Chaudhary_Resume.png"
+                href="/__l5e/assets-v1/a1abe53e-41c0-49b1-8fcd-dce0d2b96afd/Ankit_resume.pdf"
+                download="Ankit_resume.pdf"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="px-6 sm:px-8 py-4 border border-primary text-primary font-medium rounded-lg hover:bg-primary hover:text-background transition-all duration-300 text-responsive-base min-h-[52px] w-full sm:w-auto text-center cursor-pointer z-10 relative"
