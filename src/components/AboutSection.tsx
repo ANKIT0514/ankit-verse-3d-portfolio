@@ -26,7 +26,7 @@ const AboutSection = () => {
         >
           <div className="bg-card/50 border border-border/50 rounded-xl p-8 sm:p-12 lg:p-16">
             <p className="text-responsive-lg text-foreground leading-relaxed">
-              Hi, I'm a 3rd-year Computer Science student at BMSCE specializing in IoT and Cybersecurity. With a CGPA of 9.13, I love diving into how devices communicate, how systems stay secure, and how ideas turn into real-world applications.
+              Hi, I'm a 4th-year Computer Science student at BMSCE specializing in IoT and Cybersecurity. With a CGPA of 9.13, I love diving into how devices communicate, how systems stay secure, and how ideas turn into real-world applications.
             </p>
             <br />
             <p className="text-responsive-lg text-foreground leading-relaxed">
