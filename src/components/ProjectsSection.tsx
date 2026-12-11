@@ -107,7 +107,14 @@ const ProjectsSection = () => {
       description: 'A responsive notes-sharing website for engineering students, used by 3500+ users across branches and semesters, with search, filtering, and dynamic routing.',
       technologies: ['React.js', 'TypeScript', 'Firebase', 'CSS Modules', 'GitHub', 'Vercel'],
       demo: 'https://exnote.vercel.app',
+    },
+    {
+      title: 'Chronos– Distributed Job Scheduling Execution Platform',
+      description: 'A  distributed job Scheduler to efficiently distribute workloads across worker nodes ',
+      technologies: ['C++', 'Muktithreading', 'Kafka', 'Redis'],
+      github: 'https://github.com/ANKIT0514/Chronos-Job_Scheduling',
     }
+    
   ];
 
   const displayedProjects = showAll ? projects : projects.slice(0, 3);
